@@ -19,12 +19,11 @@ embedded in the actual chapters, instead of using inline ` ```mermaid ` blocks.
 
 1. **Never put a ` ```mermaid ` block in a chapter file** — chapters may only reference PNG images.
 2. **File names are bound to the figure number** — `images/figX-Y.png` = chapter X, figure Y (the Mermaid source lives at `images/figX-Y.mmd`).
-3. **Always include descriptive alt text and an explanatory paragraph directly below the image**:
+3. **Always include caption alt text and an explanatory paragraph directly below the image**:
 
    ```markdown
-   ![<descriptive alt text>](images/fig1-1.png)
+   ![<short caption alt text>](images/fig1-1.png)
 
-   <prose paragraph explaining the mechanism, steps, and relationships between the components in the image>
    ```
 
    - The alt text must say what the image shows; do not rely on a generic prefix such as "Diagram..." alone.

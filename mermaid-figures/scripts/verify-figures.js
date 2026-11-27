@@ -28,7 +28,7 @@ const chaptersDir = path.join(root, 'chapters');
 const imagesDir = path.join(root, 'images');
 
 // optional pandoc link attributes, e.g. ![alt](images/fig1-1.png){width=180}
-const IMAGE_RE = /^!\[(.+?)\]\(images\/(fig(\d+)-(\d+)\.png)\)(\{[^}]*\})?$/;
+const IMAGE_RE = /^\s*!\[(.+?)\]\(images\/(fig(\d+)-(\d+)\.png)\)(\{[^}]*\})?$/;
 const STALE_CAPTION_RE = /^\*ไดอะแกรมที่\s*\d+\.\d+.*\*$/;
 const MIN_ALT_LENGTH = 8;
 const MIN_EXPLANATION_LENGTH = 30;

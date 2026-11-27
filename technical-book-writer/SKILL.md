@@ -1036,36 +1036,47 @@ When a rewrite conflicts with the original content:
 
 ---
 
-# 36. Runnable Example Projects (project convention)
+# 36. Project Conventions (Agent Swarm Cookbook)
 
-This book project stores its example code as runnable programs instead of code blocks that exist only inside chapter prose.
+Project-specific rules from `AGENTS.md` (take precedence over generic defaults):
 
-## Layout
+## Language & Terminology
 
-```text
-example/
-└── <title>/
-    ├── main.go     # the complete program printed in the chapter
-    ├── go.mod      # standalone module — `go run .` works from the directory
-    └── go.sum
-```
+* **Thai is the explanatory language.** Keep technical terms in English after definition (Agent, Runner, Session, Context Window, Tool Calling, Delegation). Never translate product names, API/class/function names, commands, file names, or env vars.
 
-`<title>` is the chapter title in lower case with spaces replaced by hyphens:
+* Pick **one primary term** per concept and use it everywhere.
+* Explain **why before how**: Context -> Problem -> Concept -> Implementation -> Trade-offs -> Production -> Summary.
+* State the ADK version (or note that it must be checked against the installed version) instead of writing 'currently'.
+* **Never include real secrets**; use placeholders (`your_api_key`, `YOUR_PROJECT_ID`).
 
-| Chapter | Title | Directory |
-| --- | --- | --- |
-| Chapter 2 | Setup | `example/setup/` |
-| Chapter 3 | Declaring Models and Conventions | `example/declaring-models-and-conventions/` |
+## Headings & Structure
 
-## Rules
+* Number headings to match the outline: `## 1.1 ...`, `### 1.1.1 ...`; appendices `# ภาคผนวก A ...`, `## A.1 ...`, `### A.1.1 ...`.
 
-1. **One complete program per chapter**, at minimum: the program the chapter builds toward or prints in full must live in `example/<title>/main.go`.
-2. **The chapter and the example must match.** The code block in the chapter is the same code as `example/<title>/main.go`, character for character. When one changes, change the other in the same edit.
-3. **The example must build.** Verify with `go build ./...` or `go vet ./...`. State any prerequisite beyond the Go toolchain — CGO, a database server, an environment variable — in the chapter prose.
-4. **Tell the reader where it is.** Reference `example/<title>/` in the chapter text and show how to run it (`cd example/setup` then `go run .`).
-5. **Fragments stay inline.** A partial snippet — one function call, an alternate import, a configuration fragment — belongs only in the chapter; it does not get its own directory.
-6. **Never commit runtime output.** Databases, logs, and binaries a program produces are ignored via `.gitignore`, not checked in.
+* Always number level-3 headings (`### NN.NN.NN`) consistently; never use ad-hoc `### 1. ...` under an H2.
+* Chapter summaries must use unnumbered `## บทสรุป` without subheadings.
+* **Never use horizontal rules (`---`)** between sections or topics.
 
-## Why
+## Lists & Tables
 
-Code that is compiled and run while writing catches the failures prose hides: an API that moved, a return value that changed shape, a default that was never true. Keeping the runnable copy beside the chapter is what keeps the printed code honest.
+* Use **real Markdown lists** (`- item`, `1. item`) — never bold pseudo-lists (`**Model**` followed by a free-standing paragraph).
+
+* Multi-part items use block form with continuation paragraphs indented (2 spaces for `-`, 3 spaces for `1.`).
+* Keep all content when restructuring lists — reorganize, do not delete.
+* Tables use `| Header | ... |` with `|---|---|` and no caption line below.
+
+## Figures
+
+* **Never leave ` ```mermaid ` blocks in a chapter** — reference PNGs only (`images/figX-Y.png`).
+
+* Directly below each image: Thai alt text (≥ 8 chars) and an explanatory paragraph (≥ 30 chars); no `*Figure X.Y: ...*` captions.
+* Diagrams must be **vertical** (`flowchart TD` / `graph TD` / `stateDiagram-v2`); double-quote labels containing `{`, `}`, or `#[`.
+* Workflow: `extract-mermaid.js` -> `render-mermaid.js --chapter N --jobs 4` -> `verify-figures.js`.
+
+## Code Examples
+
+* Always specify a language tag (`python`, `bash`, `text`, `dotenv`, `yaml`, `json`, `toml`, `gitignore`, `markdown`).
+
+* Format code across multiple lines with standard indentation — never collapse multi-line code onto a single line.
+* Python examples target ADK on Python 3.13 with `uv` (`uv add google-adk`, `uv run adk ...`). Do not invent APIs, commands, defaults, benchmarks, or versions.
+* Before code: state what it does. After code: explain only the important parts.
